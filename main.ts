@@ -1,5 +1,5 @@
 // Stocks Race 24h — dip-buy and hold (fresh, written from the competition rules).
-// Universe: NVDAX, QQQX, SPYX, TSLAX. Long-only, $50 legs, buy 15 bps dips under the
+// Universe: NVDAX, QQQX, SPYX, TSLAX. Long-only, $25 legs, buy 15 bps dips under the
 // trailing 120-bar high, up to 10 open legs per symbol, and hold everything to the
 // end of the window (the harness flattens at the last close). No early sells: on this
 // 1-minute data the round-trip cost (~22 bps) eats every short scalp, while the
@@ -9,7 +9,7 @@ import { runBars } from './vendor/makefun-bars.ts';
 import type { BarsState, Batch, OrderInput } from './vendor/makefun-bars.ts';
 
 const BPS = 10000n;
-const LEG_NOTIONAL = 50_000_000n; // 50 USDC in raw quote units (quote_scale 6)
+const LEG_NOTIONAL = 25_000_000n; // 25 USDC in raw quote units (quote_scale 6)
 const DIP_BPS = 15n;
 const TRAIL_BARS = 120;
 const MIN_HISTORY = 30;

@@ -11,8 +11,9 @@ Entry for [stocks-race-24h-20261202-0400](https://make.fun/bounty/stocks-race-24
 A deterministic dip-buy-and-hold over the xStocks universe (NVDAX, QQQX, SPYX, TSLAX),
 written from the competition rules:
 
-- **Buy** one $50 leg per symbol per bar when the close dips 15 bps under the trailing
+- **Buy** one $25 leg per symbol per bar when the close dips 15 bps under the trailing
   120-bar high (after at least 30 bars of history), up to 10 open legs per symbol.
+  Small legs keep the filled-trade count comfortably above the race bar (20).
 - **Hold** everything to the end of the window (the harness flattens at the last close).
   No early sells: on this 1-minute data the round-trip cost (~22 bps) eats every short
   scalp, while the drift captured by holding is what clears the dev gate.
