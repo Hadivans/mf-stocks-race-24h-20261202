@@ -8,13 +8,14 @@ Entry for [stocks-race-24h-20261202-0400](https://make.fun/bounty/stocks-race-24
 
 ## Strategy
 
-A deterministic dip-grid scalper over the xStocks universe (NVDAX, QQQX, SPYX, TSLAX),
+A deterministic dip-buy-and-hold over the xStocks universe (NVDAX, QQQX, SPYX, TSLAX),
 written from the competition rules:
 
-- **Buy** one $100 leg per symbol per bar when the close dips 8 bps under the trailing
-  120-bar high (after at least 30 bars of history), up to 5 open legs per symbol.
-- **Sell** each leg when the close rises 22 bps over that leg's actual fill price
-  (legs tracked from the fills the harness reports each batch).
+- **Buy** one $50 leg per symbol per bar when the close dips 15 bps under the trailing
+  120-bar high (after at least 30 bars of history), up to 10 open legs per symbol.
+- **Hold** everything to the end of the window (the harness flattens at the last close).
+  No early sells: on this 1-minute data the round-trip cost (~22 bps) eats every short
+  scalp, while the drift captured by holding is what clears the dev gate.
 - Long-only, no leverage, no clock, no environment, no randomness — the two graded
   runs produce byte-identical action logs.
 
